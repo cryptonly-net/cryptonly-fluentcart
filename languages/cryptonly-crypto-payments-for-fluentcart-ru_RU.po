@@ -1,0 +1,393 @@
+# Copyright (C) 2026 Cryptonly
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cryptonly – Crypto Payments for FluentCart 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cryptonly-crypto-payments-for-fluentcart\n"
+"Last-Translator: Cryptonly <support@cryptonly.net>\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T11:17:01+00:00\n"
+"PO-Revision-Date: 2026-11-28 12:00+0000\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: cryptonly-crypto-payments-for-fluentcart\n"
+
+#. Plugin Name of the plugin
+#: cryptonly-crypto-payments-for-fluentcart.php
+msgid "Cryptonly – Crypto Payments for FluentCart"
+msgstr "Cryptonly – криптоплатежи для FluentCart"
+
+#. Plugin URI of the plugin
+#: cryptonly-crypto-payments-for-fluentcart.php
+msgid "https://docs.cryptonly.net/integration/plugins/fluentcart/"
+msgstr "https://docs.cryptonly.net/integration/plugins/fluentcart/"
+
+#. Description of the plugin
+#: cryptonly-crypto-payments-for-fluentcart.php
+msgid "Accept Bitcoin, Ethereum, USDT, USDC and other cryptocurrencies in FluentCart through Cryptonly's hosted checkout."
+msgstr "Принимайте Bitcoin, Ethereum, USDT, USDC и другие криптовалюты в FluentCart через платёжную страницу Cryptonly."
+
+#. Author of the plugin
+#: cryptonly-crypto-payments-for-fluentcart.php
+msgid "Cryptonly"
+msgstr "Cryptonly"
+
+#. Author URI of the plugin
+#: cryptonly-crypto-payments-for-fluentcart.php
+msgid "https://cryptonly.net"
+msgstr "https://cryptonly.net"
+
+#. translators: %s: minimum FluentCart version
+#: cryptonly-crypto-payments-for-fluentcart.php:71
+#, php-format
+msgid "Cryptonly – Crypto Payments for FluentCart needs FluentCart %s or newer. Install or update FluentCart to accept crypto payments."
+msgstr "Для Cryptonly – криптоплатежи для FluentCart нужен FluentCart %s или новее. Установите или обновите FluentCart, чтобы принимать криптоплатежи."
+
+#: cryptonly-crypto-payments-for-fluentcart.php:102
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/ApiClient.php:116
+msgid "The Cryptonly API key is not set."
+msgstr "API-ключ Cryptonly не задан."
+
+#: includes/ApiClient.php:166
+msgid "Cryptonly returned an unreadable response."
+msgstr "Cryptonly вернул нечитаемый ответ."
+
+#. translators: %d: HTTP status code
+#: includes/ApiClient.php:193
+#, php-format
+msgid "Cryptonly API request failed (HTTP %d)."
+msgstr "Запрос к API Cryptonly не выполнен (HTTP %d)."
+
+#: includes/Gateway.php:77
+msgid "Crypto"
+msgstr "Криптовалюта"
+
+#: includes/Gateway.php:82
+msgid "Accept Bitcoin, Ethereum, USDT, USDC and other cryptocurrencies through Cryptonly's hosted checkout."
+msgstr "Принимайте Bitcoin, Ethereum, USDT, USDC и другие криптовалюты через платёжную страницу Cryptonly."
+
+#: includes/Gateway.php:111
+msgid "This transaction has no Cryptonly invoice."
+msgstr "У этой транзакции нет счёта Cryptonly."
+
+#: includes/Gateway.php:117
+msgid "Could not read the invoice from Cryptonly. Try again in a minute."
+msgstr "Не удалось получить счёт из Cryptonly. Повторите через минуту."
+
+#: includes/Gateway.php:121
+msgid "The Cryptonly invoice is not paid yet."
+msgstr "Счёт Cryptonly ещё не оплачен."
+
+#: includes/Gateway.php:124
+msgid "The transaction now matches the Cryptonly invoice."
+msgstr "Транзакция приведена в соответствие со счётом Cryptonly."
+
+#: includes/Gateway.php:139
+msgid "After you place the order, you will pay on a secure Cryptonly page with the cryptocurrency of your choice."
+msgstr "После оформления заказа вы оплатите его на защищённой странице Cryptonly в выбранной криптовалюте."
+
+#: includes/Gateway.php:162
+msgid "Order info retrieved."
+msgstr "Данные заказа получены."
+
+#: includes/Gateway.php:260
+msgid "API key"
+msgstr "API-ключ"
+
+#: includes/Gateway.php:262
+msgid "Paste the API key"
+msgstr "Вставьте API-ключ"
+
+#: includes/Gateway.php:263
+msgid "In the Cryptonly dashboard: Accounts → your account → Security → API keys. It needs the scopes invoices.create, invoices.list, invoices.cancel and currencies.list. The key decides which account receives the payments."
+msgstr "В личном кабинете Cryptonly: Счета → ваш счёт → Безопасность → API-ключи. Нужны права invoices.create, invoices.list, invoices.cancel и currencies.list. Ключ определяет, на какой счёт поступают платежи."
+
+#: includes/Gateway.php:267
+msgid "Webhook signing key"
+msgstr "Ключ подписи вебхуков"
+
+#: includes/Gateway.php:269
+msgid "Paste the webhook signing key"
+msgstr "Вставьте ключ подписи вебхуков"
+
+#: includes/Gateway.php:270
+msgid "In the Cryptonly dashboard: the same account's Security settings."
+msgstr "В личном кабинете Cryptonly: настройки безопасности того же счёта."
+
+#: includes/Gateway.php:279
+msgid "Store mode"
+msgstr "Режим магазина"
+
+#: includes/Gateway.php:285
+msgid "Live credentials"
+msgstr "Боевые ключи"
+
+#: includes/Gateway.php:286
+msgid "Test credentials (sandbox)"
+msgstr "Тестовые ключи (песочница)"
+
+#: includes/Gateway.php:291
+msgid "Webhook URL"
+msgstr "URL вебхука"
+
+#: includes/Gateway.php:293
+msgid "Nothing to configure in Cryptonly: the plugin sends this URL with every invoice. It must be reachable from the internet over HTTPS."
+msgstr "В Cryptonly ничего настраивать не нужно: плагин передаёт этот URL с каждым счётом. Он должен быть доступен из интернета по HTTPS."
+
+#: includes/Gateway.php:295
+msgid "Where to get the keys"
+msgstr "Где взять ключи"
+
+#: includes/Gateway.php:297
+msgid "Live keys come from merchant.cryptonly.net, test keys from the sandbox at sandbox-merchant.cryptonly.net."
+msgstr "Боевые ключи — в merchant.cryptonly.net, тестовые — в песочнице sandbox-merchant.cryptonly.net."
+
+#: includes/Gateway.php:298
+msgid "The FluentCart order mode (Settings → Store → Order mode) decides which pair is used."
+msgstr "Какая пара используется, определяет режим заказов FluentCart (Настройки → Магазин → Режим заказов)."
+
+#: includes/Gateway.php:302
+msgid "Webhook"
+msgstr "Вебхук"
+
+#: includes/Gateway.php:307
+msgid "Underpayments"
+msgstr "Недоплаты"
+
+#: includes/Gateway.php:313
+msgid "Hold the order for review"
+msgstr "Отложить заказ на проверку"
+
+#: includes/Gateway.php:317
+msgid "Record the amount received (order becomes Partially Paid)"
+msgstr "Записать полученную сумму (заказ станет «Частично оплачен»)"
+
+#: includes/Gateway.php:320
+msgid "What happens when a customer sends less than the invoice amount."
+msgstr "Что делать, если покупатель перевёл меньше суммы счёта."
+
+#: includes/Gateway.php:321
+msgid "Hold: the order goes On Hold with a note of what arrived, and nothing is marked paid. Record: the amount received is recorded as a payment and the order becomes Partially Paid. Either way, collect or refund the difference yourself."
+msgstr "Отложить: заказ переходит в статус «На удержании» с заметкой о полученной сумме, ничего не отмечается оплаченным. Записать: полученная сумма записывается как платёж, заказ становится «Частично оплачен». В обоих случаях разницу вы доплачиваете или возвращаете сами."
+
+#: includes/Gateway.php:325
+msgid "Order ID prefix"
+msgstr "Префикс номера заказа"
+
+#: includes/Gateway.php:328
+msgid "Prefix of the order ID you see in Cryptonly, for example FC-12. Use a different prefix for each store that shares a Cryptonly account."
+msgstr "Префикс номера заказа в Cryptonly, например FC-12. Если несколько магазинов используют один счёт Cryptonly, задайте каждому свой префикс."
+
+#: includes/Gateway.php:344
+msgid "The order ID prefix may use letters, digits, \"-\" and \"_\" (up to 32), and must not end with a digit."
+msgstr "Префикс может содержать буквы, цифры, \"-\" и \"_\" (до 32 символов) и не должен заканчиваться цифрой."
+
+#: includes/Gateway.php:358
+msgid "Your store is in live mode: enter the live API key and webhook signing key."
+msgstr "Магазин работает в боевом режиме: укажите боевой API-ключ и ключ подписи вебхуков."
+
+#: includes/Gateway.php:359
+msgid "Your store is in test mode: enter the test (sandbox) API key and webhook signing key."
+msgstr "Магазин работает в тестовом режиме: укажите тестовый API-ключ (песочница) и ключ подписи вебхуков."
+
+#: includes/Gateway.php:410
+msgid "No live API key is saved."
+msgstr "Боевой API-ключ не сохранён."
+
+#: includes/Gateway.php:410
+msgid "No test API key is saved."
+msgstr "Тестовый API-ключ не сохранён."
+
+#. translators: %s: store currency code
+#: includes/Gateway.php:425
+#, php-format
+msgid "The key works, but Cryptonly does not invoice in your store currency (%s). The payment method stays hidden at checkout."
+msgstr "Ключ работает, но Cryptonly не выставляет счета в валюте магазина (%s). Способ оплаты не будет показан при оформлении заказа."
+
+#: includes/Gateway.php:433
+msgid "Cryptonly accepted the live API key."
+msgstr "Cryptonly принял боевой API-ключ."
+
+#: includes/Gateway.php:434
+msgid "Cryptonly accepted the test API key."
+msgstr "Cryptonly принял тестовый API-ключ."
+
+#: includes/Gateway.php:503
+msgid "Cryptonly rejected the live API key. Check that it is a live key (not a sandbox one) with the required scopes."
+msgstr "Cryptonly отклонил боевой API-ключ. Проверьте, что это боевой ключ (не из песочницы) с нужными правами."
+
+#: includes/Gateway.php:504
+msgid "Cryptonly rejected the test API key. Check that it is a sandbox key with the required scopes."
+msgstr "Cryptonly отклонил тестовый API-ключ. Проверьте, что это ключ из песочницы с нужными правами."
+
+#. translators: %s: error message
+#: includes/Gateway.php:509
+#, php-format
+msgid "Could not reach Cryptonly: %s"
+msgstr "Не удалось связаться с Cryptonly: %s"
+
+#: includes/PaymentProcessor.php:50
+msgid "Crypto payment is not available right now. Please choose another payment method or try again later."
+msgstr "Оплата криптовалютой сейчас недоступна. Выберите другой способ оплаты или повторите позже."
+
+#: includes/PaymentProcessor.php:58
+msgid "Cryptonly payment not started"
+msgstr "Платёж Cryptonly не начат"
+
+#: includes/PaymentProcessor.php:58
+msgid "Cryptonly can only send payment confirmations to a public https:// address. Serve the site over HTTPS on a public domain."
+msgstr "Cryptonly отправляет подтверждения платежей только на публичный адрес https://. Откройте сайт по HTTPS на публичном домене."
+
+#: includes/PaymentProcessor.php:109
+#: includes/PaymentProcessor.php:124
+msgid "Cryptonly invoice not created"
+msgstr "Счёт Cryptonly не создан"
+
+#: includes/PaymentProcessor.php:124
+msgid "Every order reference for this order is already used in Cryptonly. Change the order ID prefix."
+msgstr "Все номера для этого заказа уже заняты в Cryptonly. Измените префикс номера заказа."
+
+#: includes/PaymentProcessor.php:130
+msgid "Cryptonly invoice not used"
+msgstr "Счёт Cryptonly не использован"
+
+#: includes/PaymentProcessor.php:130
+msgid "The payment page address returned by the API is not on cryptonly.net."
+msgstr "Адрес платёжной страницы, полученный от API, не на домене cryptonly.net."
+
+#: includes/PaymentProcessor.php:150
+msgid "Cryptonly invoice created"
+msgstr "Счёт Cryptonly создан"
+
+#. translators: 1: order reference, 2: amount, 3: currency, 4: invoice ID
+#: includes/PaymentProcessor.php:153
+#, php-format
+msgid "Order %1$s: %2$s %3$s, invoice %4$s. Waiting for the customer to pay."
+msgstr "Заказ %1$s: %2$s %3$s, счёт %4$s. Ожидаем оплату."
+
+#: includes/PaymentProcessor.php:187
+msgid "Cryptonly invoice cancelled"
+msgstr "Счёт Cryptonly отменён"
+
+#. translators: %s: error message
+#: includes/PaymentProcessor.php:190
+#, php-format
+msgid "The order was cancelled, but the invoice could not be cancelled: %s"
+msgstr "Заказ отменён, но счёт отменить не удалось: %s"
+
+#. translators: %s: invoice ID
+#: includes/PaymentProcessor.php:192
+#, php-format
+msgid "Invoice %s was cancelled because the order was cancelled."
+msgstr "Счёт %s отменён, потому что отменён заказ."
+
+#: includes/PaymentProcessor.php:213
+msgid "Crypto payment is not available right now. Please try again in a minute."
+msgstr "Оплата криптовалютой сейчас недоступна. Повторите через минуту."
+
+#: includes/PaymentProcessor.php:221
+msgid "A payment for this order has already been received. Please wait for the confirmation or contact the store."
+msgstr "Платёж по этому заказу уже получен. Дождитесь подтверждения или свяжитесь с магазином."
+
+#: includes/PaymentProcessor.php:239
+msgid "A crypto payment for this order is being confirmed. Please wait a few minutes before changing the order."
+msgstr "Криптоплатёж по этому заказу подтверждается. Подождите несколько минут, прежде чем менять заказ."
+
+#: includes/PaymentProcessor.php:306
+msgid "Redirecting to the Cryptonly payment page…"
+msgstr "Переходим на платёжную страницу Cryptonly…"
+
+#. translators: 1: order ID, 2: site name
+#: includes/PaymentProcessor.php:320
+#, php-format
+msgid "Order #%1$s – %2$s"
+msgstr "Заказ №%1$s – %2$s"
+
+#: includes/Webhook.php:200
+msgid "Crypto payment detected"
+msgstr "Криптоплатёж обнаружен"
+
+#. translators: %s: crypto currency
+#: includes/Webhook.php:203
+#, php-format
+msgid "A %s transfer reached the invoice and is waiting for network confirmations."
+msgstr "Перевод %s поступил на счёт и ожидает подтверждений сети."
+
+#: includes/Webhook.php:239
+msgid "Crypto payment received (overpaid)"
+msgstr "Криптоплатёж получен (переплата)"
+
+#: includes/Webhook.php:239
+msgid "Crypto payment received"
+msgstr "Криптоплатёж получен"
+
+#: includes/Webhook.php:241
+msgid "The customer sent more than the invoice amount; refund the extra from your Cryptonly dashboard if needed."
+msgstr "Покупатель перевёл больше суммы счёта; при необходимости верните излишек из личного кабинета Cryptonly."
+
+#. translators: 1: amount received, 2: amount expected, 3: currency
+#: includes/Webhook.php:273
+#, php-format
+msgid "Received about %1$s of %2$s %3$s."
+msgstr "Получено около %1$s из %2$s %3$s."
+
+#: includes/Webhook.php:302
+msgid "Crypto payment partially received"
+msgstr "Криптоплатёж получен частично"
+
+#: includes/Webhook.php:303
+msgid "The amount received is recorded and the order is Partially Paid. Collect the rest or refund the customer."
+msgstr "Полученная сумма записана, заказ «Частично оплачен». Получите остаток или верните деньги покупателю."
+
+#: includes/Webhook.php:312
+msgid "Crypto payment partially received: review needed"
+msgstr "Криптоплатёж получен частично: нужна проверка"
+
+#: includes/Webhook.php:313
+msgid "Nothing was marked paid and the order stays On Hold. Ship it, collect the rest or refund the customer."
+msgstr "Ничего не отмечено оплаченным, заказ остаётся «На удержании». Отправьте заказ, получите остаток или верните деньги покупателю."
+
+#: includes/Webhook.php:345
+msgid "The invoice expired before the customer paid."
+msgstr "Срок счёта истёк до оплаты."
+
+#: includes/Webhook.php:346
+msgid "The invoice was cancelled."
+msgstr "Счёт отменён."
+
+#: includes/Webhook.php:347
+msgid "The payment failed."
+msgstr "Платёж не прошёл."
+
+#: includes/Webhook.php:352
+msgid "Crypto payment not completed"
+msgstr "Криптоплатёж не завершён"
+
+#: includes/Webhook.php:353
+msgid "The customer can try again from the checkout."
+msgstr "Покупатель может повторить оплату при оформлении заказа."
+
+#. translators: %s: invoice ID
+#: includes/Webhook.php:395
+#, php-format
+msgid "Invoice %s."
+msgstr "Счёт %s."
+
+#. translators: 1: crypto amount, 2: crypto currency
+#: includes/Webhook.php:403
+#, php-format
+msgid "Received %1$s %2$s."
+msgstr "Получено %1$s %2$s."
+
+#. translators: %s: transaction hash
+#: includes/Webhook.php:412
+#, php-format
+msgid "Transaction %s."
+msgstr "Транзакция %s."

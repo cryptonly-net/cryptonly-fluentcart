@@ -1,0 +1,12 @@
+{
+	"name": "cryptonly-crypto-payments-for-fluentcart",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Cryptonly crypto payments for FluentCart",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"test": "composer test",
+		"build:release": "bash scripts/build-release.sh",
+		"verify": "bash scripts/verify-release.sh"
+	}
+}
