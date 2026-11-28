@@ -1,0 +1,14 @@
+# Not shipped in the release zip (scripts/build-release.sh copies a whitelist).
+.git/
+.github/
+.gitignore
+.distignore
+.wordpress-org/
+composer.json
+composer.lock
+package.json
+phpunit.xml.dist
+scripts/
+tests/
+vendor/
+dist/
