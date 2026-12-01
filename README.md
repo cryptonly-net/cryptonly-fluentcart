@@ -6,7 +6,7 @@
 
 Accept Bitcoin, Ethereum, USDT, USDC and other stablecoins in your FluentCart store.
 
-[Website](https://cryptonly.net) · [Documentation](https://docs.cryptonly.net/integration/plugins/fluentcart/) · [Contact](https://cryptonly.net/contact/)
+[WordPress.org](https://wordpress.org/plugins/cryptonly-crypto-payments-for-fluentcart/) · [Website](https://cryptonly.net) · [Documentation](https://docs.cryptonly.net/integration/plugins/fluentcart/) · [Contact](https://cryptonly.net/contact/)
 
 </div>
 
@@ -36,9 +36,14 @@ Customers pay on a secure Cryptonly page and return to your store. You keep pric
 
 ## Installation
 
-1. Download the latest `cryptonly-crypto-payments-for-fluentcart-x.y.z.zip` from [Releases](https://github.com/cryptonly-net/cryptonly-fluentcart/releases).
+Install from the [WordPress.org plugin directory](https://wordpress.org/plugins/cryptonly-crypto-payments-for-fluentcart/): in WordPress, go to **Plugins → Add New**, search for **Cryptonly FluentCart**, then click **Install Now** and **Activate**.
+
+To install manually:
+
+1. Download the zip from [WordPress.org](https://wordpress.org/plugins/cryptonly-crypto-payments-for-fluentcart/) or [Releases](https://github.com/cryptonly-net/cryptonly-fluentcart/releases).
 2. In WordPress, go to **Plugins → Add New → Upload Plugin**, upload the zip and activate it.
-3. Open **FluentCart → Settings → Payments → Cryptonly**.
+
+Then open **FluentCart → Settings → Payments → Cryptonly**.
 
 ## Configuration
 
