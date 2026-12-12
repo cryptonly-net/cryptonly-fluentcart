@@ -45,14 +45,48 @@ class InvoiceTest extends TestCase {
 			'amount'               => 100,
 			'cryptoAmountExpected' => 0.002,
 			'cryptoAmountReceived' => 0.0015,
-			'settlement'           => array( 'amountPaid' => 0.0015 ),
+			'settlement'           => array(
+				'amountPaid'       => 0.0015,
+				'commissionAmount' => 0.00002,
+				'netAmount'        => 0.00148,
+			),
 		);
 		$this->assertSame( 75.0, Invoice::fiatAmountReceived( $invoice ) );
 
 		$invoice['cryptoAmountReceived'] = 0.003;
+		$invoice['settlement']           = array(
+			'amountPaid'       => 0.003,
+			'commissionAmount' => 0.00004,
+			'netAmount'        => 0.00296,
+		);
 		$this->assertSame( 100.0, Invoice::fiatAmountReceived( $invoice ), 'never more than the invoice amount' );
 
 		$this->assertNull( Invoice::fiatAmountReceived( array( 'amount' => 10 ) ) );
+		$this->assertNull( Invoice::fiatAmountReceived( array( 'amount' => 100, 'settlement' => array( 'amountPaid' => 50 ) ) ) );
+	}
+
+	public function test_fiat_amount_received_leaves_out_the_network_fee() {
+		// USDT Tron, 10.00 USD: 10.00 base + 1.62 fee asked, 5.81 sent.
+		$invoice = array(
+			'amount'               => 10,
+			'cryptoAmountExpected' => 11.62,
+			'cryptoAmountReceived' => 5.81,
+			'settlement'           => array(
+				'amountPaid'       => 5.81,
+				'commissionAmount' => 0.05,
+				'netAmount'        => 4.14,
+			),
+		);
+		$this->assertSame( 4.19, Invoice::fiatAmountReceived( $invoice ) );
+
+		// Only the fee arrived: nothing pays the order.
+		$invoice['cryptoAmountReceived'] = 1.62;
+		$invoice['settlement']           = array(
+			'amountPaid'       => 1.62,
+			'commissionAmount' => 0,
+			'netAmount'        => 0,
+		);
+		$this->assertNull( Invoice::fiatAmountReceived( $invoice ) );
 	}
 
 	public function test_covers_checks_currency_and_amount() {

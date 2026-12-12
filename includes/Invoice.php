@@ -103,23 +103,43 @@ class Invoice {
 	}
 
 	/**
-	 * Fiat value of what the customer actually sent, from the crypto received/expected ratio.
+	 * Fiat value of what the customer actually sent, at the rate locked on the invoice.
 	 *
-	 * The settlement block reports crypto units, so it cannot be compared with the order total directly.
+	 * Settlement amounts are crypto units, so they cannot be compared with the order total directly.
+	 * cryptoAmountExpected includes the network fee the payer covers; that fee is withheld whatever
+	 * was sent, so it comes off both sides: (received - fee) / (expected - fee) * amount. The fee is
+	 * read from the settlement breakdown: amountPaid - netAmount - commissionAmount.
 	 *
 	 * @param array $invoice Invoice data.
 	 * @return float|null Null when the invoice carries no usable amounts.
 	 */
 	public static function fiatAmountReceived( array $invoice ) {
-		$expected = isset( $invoice['cryptoAmountExpected'] ) ? (float) $invoice['cryptoAmountExpected'] : 0.0;
-		$received = isset( $invoice['cryptoAmountReceived'] ) ? (float) $invoice['cryptoAmountReceived'] : 0.0;
-		$amount   = isset( $invoice['amount'] ) ? (float) $invoice['amount'] : 0.0;
+		$settlement = isset( $invoice['settlement'] ) && is_array( $invoice['settlement'] ) ? $invoice['settlement'] : array();
+		$numbers    = array(
+			'expected'   => $invoice['cryptoAmountExpected'] ?? null,
+			'received'   => $invoice['cryptoAmountReceived'] ?? null,
+			'amount'     => $invoice['amount'] ?? null,
+			'paid'       => $settlement['amountPaid'] ?? null,
+			'net'        => $settlement['netAmount'] ?? null,
+			'commission' => $settlement['commissionAmount'] ?? null,
+		);
 
-		if ( $expected <= 0 || $received <= 0 || $amount <= 0 ) {
+		foreach ( $numbers as $key => $value ) {
+			if ( ! is_numeric( $value ) ) {
+				return null;
+			}
+			$numbers[ $key ] = (float) $value;
+		}
+
+		$fee = max( 0.0, round( $numbers['paid'] - $numbers['net'] - $numbers['commission'], 12 ) );
+
+		if ( $numbers['amount'] <= 0 || $numbers['expected'] - $fee <= 0 || $numbers['received'] <= $fee ) {
 			return null;
 		}
 
-		return min( $amount, floor( $received / $expected * $amount * 100 ) / 100 );
+		$value = ( $numbers['received'] - $fee ) / ( $numbers['expected'] - $fee ) * $numbers['amount'];
+
+		return min( $numbers['amount'], self::toCentsFloor( $value ) / 100.0 );
 	}
 
 	/**

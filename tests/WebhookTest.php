@@ -48,7 +48,7 @@ class WebhookTest extends GatewayTestCase {
 	}
 
 	public function test_partial_payment_held_for_review_by_default() {
-		$invoice = array( 'status' => 'partially_paid', 'cryptoAmountReceived' => 10 );
+		$invoice = $this->partial( 10 );
 
 		$this->assertSame( 'held_partial', $this->apply( $invoice ) );
 		$this->assertSame( 'pending', $this->transaction->status );
@@ -61,7 +61,7 @@ class WebhookTest extends GatewayTestCase {
 	}
 
 	public function test_partial_payment_recorded_when_configured() {
-		$this->assertSame( 'recorded_partial', $this->apply( array( 'status' => 'partially_paid', 'cryptoAmountReceived' => 10 ), array( 'underpayment' => 'record' ) ) );
+		$this->assertSame( 'recorded_partial', $this->apply( $this->partial( 10 ), array( 'underpayment' => 'record' ) ) );
 		$this->assertSame( 'succeeded', $this->transaction->status );
 		$this->assertSame( 1000, $this->transaction->total );
 		$this->assertSame( 'partially_paid', $this->order->payment_status );
@@ -139,5 +139,23 @@ class WebhookTest extends GatewayTestCase {
 
 	public function test_sync_reports_an_unreachable_api() {
 		$this->assertSame( 'invoice_unavailable', ( new Webhook( $this->gateway() ) )->sync( $this->transaction, 'inv-1' ) );
+	}
+
+	/**
+	 * A partially paid invoice as the API sends it: no network fee here, so 10 of 25 crypto is worth 10.00.
+	 *
+	 * @param float $received Crypto received.
+	 * @return array
+	 */
+	private function partial( $received ) {
+		return array(
+			'status'               => 'partially_paid',
+			'cryptoAmountReceived' => $received,
+			'settlement'           => array(
+				'amountPaid'       => $received,
+				'commissionAmount' => 0.13,
+				'netAmount'        => $received - 0.13,
+			),
+		);
 	}
 }

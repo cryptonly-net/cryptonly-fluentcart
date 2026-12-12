@@ -3,7 +3,7 @@
  * Plugin Name:       Cryptonly – Crypto Payments for FluentCart
  * Plugin URI:        https://docs.cryptonly.net/integration/plugins/fluentcart/
  * Description:       Accept Bitcoin, Ethereum, USDT, USDC and other cryptocurrencies in FluentCart through Cryptonly's hosted checkout.
- * Version:           1.0.0
+ * Version:           1.0.2
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * Requires Plugins:  fluent-cart
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'CRYPTONLY_FCT_VERSION', '1.0.0' );
+define( 'CRYPTONLY_FCT_VERSION', '1.0.2' );
 define( 'CRYPTONLY_FCT_PLUGIN_FILE', __FILE__ );
 define( 'CRYPTONLY_FCT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'CRYPTONLY_FCT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

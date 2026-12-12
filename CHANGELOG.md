@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.2
+
+- Readme: flat pricing (0.5% per transaction, 1.3% for businesses with higher AML risk); test in the sandbox, verify your business to go live. No code changes.
+
+## 1.0.1
+
+- Fixed: a recorded underpayment no longer counts the blockchain network fee the customer paid on top as payment of the order. The value is (crypto received − fee) / (crypto asked − fee) × order total, at the rate locked on the invoice.
+
 ## 1.0.0
 
 - Initial release.

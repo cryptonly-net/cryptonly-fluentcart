@@ -25,13 +25,13 @@ Customers pay on a secure Cryptonly page and return to your store. You keep pric
 - **Your choice on underpayments**: hold the order for review, or record the amount received as a partial payment.
 - **Activity log**: every invoice, payment and failure is written to the FluentCart order log.
 - **Encrypted keys**: credentials are stored with FluentCart's encryption.
-- **0.5% per transaction**, with no setup fee and no monthly fee.
+- **0.5% per transaction** (1.3% for high-risk businesses), with no setup fee and no monthly fee.
 
 ## Requirements
 
 - WordPress 6.7+, PHP 7.4+
 - FluentCart 1.2.5+ (the free plugin is enough)
-- A [Cryptonly merchant account](https://merchant.cryptonly.net/). You can start without account verification.
+- A [Cryptonly merchant account](https://merchant.cryptonly.net/). Test in the sandbox right away; verify your business to go live.
 - A public `https://` address for your site, so Cryptonly can deliver webhooks.
 
 ## Installation

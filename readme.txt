@@ -5,7 +5,7 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 7.4
 Requires Plugins: fluent-cart
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -22,10 +22,10 @@ You keep pricing products in your usual currency. At checkout, the customer pick
 = Why choose Cryptonly =
 
 * **No chargebacks.** Crypto payments are final, so chargeback fraud disappears.
-* **Simple pricing.** 0.5% per transaction. No setup fee, no monthly fee.
+* **Simple pricing.** 0.5% per transaction (1.3% for high-risk businesses). No setup fee, no monthly fee.
 * **Keep your prices in fiat.** The crypto amount is calculated live at checkout, so you receive the full order value.
 * **Sell worldwide.** Anyone with a crypto wallet can pay you, from any country.
-* **Start quickly.** Open a merchant account without account verification.
+* **Test first.** Try everything in the sandbox right away. Verify your business to go live.
 
 = How it works with FluentCart =
 
@@ -70,7 +70,7 @@ Bitcoin, Ethereum, USDT, USDC, BNB, TRX, SOL and other assets enabled in your Cr
 
 = What are the fees? =
 
-0.5% per transaction. No setup or monthly fees. Withdrawals from your merchant wallet cost only the blockchain network fee.
+0.5% per transaction, or 1.3% for businesses with higher AML risk. No setup or monthly fees. Withdrawals from your merchant wallet cost only the blockchain network fee.
 
 = Do my customers need a Cryptonly account? =
 
@@ -109,10 +109,22 @@ Yes. Give each store its own **Order ID prefix** so their order IDs never collid
 
 == Changelog ==
 
+= 1.0.2 =
+* Pricing and verification wording: 0.5% per transaction, 1.3% for businesses with higher AML risk; the sandbox works right away, business verification is needed to go live.
+
+= 1.0.1 =
+* Fix: a recorded underpayment no longer counts the blockchain network fee the customer paid on top as payment of the order.
+
 = 1.0.0 =
 * Initial release: hosted checkout, signed and API-confirmed webhooks, payment check on return, live and test credentials, invoice reuse and retry, underpayment handling, order activity log, Russian translation.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Description update only; no code changes.
+
+= 1.0.1 =
+Recorded underpayments now leave out the network fee, so the amount matches what you receive.
 
 = 1.0.0 =
 Initial release.
